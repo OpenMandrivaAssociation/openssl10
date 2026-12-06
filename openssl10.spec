@@ -106,20 +106,20 @@ cryptographic algorithms and protocols, including DES, RC4, RSA and SSL.
 
 %prep
 %setup -qn openssl-%{version}
-%patch2 -p1 -b .optflags
+%patch 2 -p1 -b .optflags
 #patch6 -p1 -b .icpbrasil
-%patch7 -p1 -b .defaults
-%{?_with_krb5:%patch8 -p1 -b .krb5}
+%patch 7 -p1 -b .defaults
+%{?_with_krb5:%patch 8 -p1 -b .krb5}
 #patch10 -p0 -b .ia64
-%patch12 -p1 -b .x509
-%patch13 -p1 -b .version-add-engines
-%patch16 -p1 -b .perlfind~
+%patch 12 -p1 -b .x509
+%patch 13 -p1 -b .version-add-engines
+%patch 16 -p1 -b .perlfind~
 
-%patch300 -p1 -b .mips
-%patch301 -p1 -b .arm
-%patch302 -p1 -b .engines
-%patch303 -p1 -b .no-rpath
-%patch304 -p1
+%patch 300 -p1 -b .mips
+%patch 301 -p1 -b .arm
+%patch 302 -p1 -b .engines
+%patch 303 -p1 -b .no-rpath
+%patch 304 -p1
 
 perl -pi -e "s,^(OPENSSL_LIBNAME=).+$,\1%{_lib}," Makefile.org engines/Makefile
 
